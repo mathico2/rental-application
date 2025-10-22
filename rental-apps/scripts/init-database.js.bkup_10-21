@@ -1,0 +1,44 @@
+const { Pool } = require('pg');
+const fs = require('fs');
+const path = require('path');
+require('dotenv').config();
+
+async function initializeDatabase() {
+  const pool = new Pool({
+    host: process.env.DB_HOST || 'localhost',
+    port: process.env.DB_PORT || 5432,
+    database: process.env.DB_NAME || 'rental_management',
+    user: process.env.DB_USER || 'postgres',
+    password: process.env.DB_PASSWORD,
+  });
+
+  try {
+    console.log('Ì¥Ñ Connecting to PostgreSQL database...');
+    
+    // Attempt to connect to the database
+    await pool.connect();
+    console.log('‚úì Successfully connected to the database'); // Log on successful connection
+
+    // Read and execute schema
+    console.log('Ì≥ã Creating database schema...');
+    const schemaSQL = fs.readFileSync(path.join(__dirname, '../database/schema.sql'), 'utf8');
+    await pool.query(schemaSQL);
+    console.log('‚úì Schema created successfully');
+
+    // Read and execute seed data
+    console.log('Ìº± Seeding database with sample data...');
+    const seedSQL = fs.readFileSync(path.join(__dirname, '../database/seed-data.sql'), 'utf8');
+    await pool.query(seedSQL);
+    console.log('‚úì Sample data inserted successfully');
+
+    console.log('\n‚úÖ Database initialization completed!');
+    
+  } catch (error) {
+    console.error('‚ùå Database initialization failed:', error);
+    process.exit(1);
+  } finally {
+    await pool.end();
+  }
+}
+
+initializeDatabase();

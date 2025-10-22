@@ -1,0 +1,173 @@
+-- Sample Data for Rental Property Management System
+-- This file contains test data for development and demonstration
+
+-- ============================================
+-- USERS (Passwords are 'password123' hashed with bcrypt)
+-- ============================================
+
+INSERT INTO users (id, username, email, password_hash, full_name, role, is_active) VALUES
+('5a8c31e6-8758-411e-8b37-c9d47d6e5d23', 'admin', 'admin@rentalpro.com', '$2b$10$rKvVLZ8Z8Z8Z8Z8Z8Z8Z8uK9YvVLZ8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z', 'System Administrator', 'admin', true),
+('a750e450-646a-4fe3-8de2-17127de36a7e', 'manager1', 'manager@rentalpro.com', '$2b$10$rKvVLZ8Z8Z8Z8Z8Z8Z8Z8uK9YvVLZ8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z', 'John Manager', 'manager', true),
+('880add56-9dc1-4ab6-8bd2-2b00d9f3d262', 'viewer1', 'viewer@rentalpro.com', '$2b$10$rKvVLZ8Z8Z8Z8Z8Z8Z8Z8uK9YvVLZ8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z', 'Jane Viewer', 'viewer', true);
+
+-- ============================================
+-- PROPERTIES
+-- ============================================
+
+--INSERT INTO properties (id, property_name, property_type, address_line1, city, state, zip_code, bedrooms, bathrooms, square_feet, rent_amount, security_deposit, status, description, amenities, parking_spaces, pet_friendly, created_by) VALUES
+--('ca639909-6066-4e47-95dc-5c322ea2151e', 'Sunset Apartments Unit 101', 'apartment', '123 Main Street, Unit 101', 'Los Angeles', 'CA', '90001', 2, 2.0, 1200, 2500.00, 2500.00, 'occupied', 'Modern 2-bedroom apartment with city views', 'Pool, Gym, Parking, Laundry', 1, true, '5a8c31e6-8758-411e-8b37-c9d47d6e5d23'),
+--('d470dfc1-9558-4e05-b330-14abdb6308bd', 'Sunset Apartments Unit 102', 'apartment', '123 Main Street, Unit 102', 'Los Angeles', 'CA', '90001', 2, 2.0, 1200, 2500.00, 2500.00, 'available', 'Modern 2-bedroom apartment with city views', 'Pool, Gym, Parking, Laundry', 1, true, '5a8c31e6-8758-411e-8b37-c9d47d6e5d23'),
+--('e653e53e-2a9e-4aa0-aa73-4026ed62528d', 'Oak Street House', 'house', '456 Oak Street', 'San Francisco', 'CA', '94102', 3, 2.5, 2000, 4500.00, 4500.00, 'occupied', 'Beautiful 3-bedroom house with backyard', 'Garage, Backyard, Fireplace', 2, true, 'a750e450-646a-4fe3-8de2-17127de36a7e'),
+--('3c7af022-d126-44da-84d9-beb1e268f5a6', 'Downtown Condo 5B', 'condo', '789 Market Street, Unit 5B', 'San Diego', 'CA', '92101', 1, 1.0, 800, 1800.00, 1800.00, 'available', 'Downtown condo with modern amenities', 'Gym, Rooftop, Concierge', 1, false, '880add56-9dc1-4ab6-8bd2-2b00d9f3d262'),
+--('278f0558-c198-40ba-bab7-8fe01ad94c39', 'Riverside Townhouse', 'townhouse', '321 River Road', 'Sacramento', 'CA', '95814', 3, 2.5, 1800, 3200.00, 3200.00, 'occupied', 'Spacious townhouse near the river', 'Patio, Garage, Community Pool', 2, true, 'a750e450-646a-4fe3-8de2-17127de36a7e');
+
+-- ============================================
+-- TENANTS
+-- ============================================
+
+--INSERT INTO tenants (
+--    id, 
+--    first_name, 
+--    last_name, 
+--    email, 
+--    phone, 
+--    date_of_birth, 
+--    ssn_last4, 
+--    emergency_contact_name, 
+--    emergency_contact_phone, 
+--    employer, 
+--    monthly_income, 
+--    status, 
+--    notes, 
+--    created_by
+--) VALUES
+    -- Tenant: Michael Johnson
+--    ('00042d9f-e190-4f9e-ac76-def50d55484e',             -- Tenant ID
+--     'Michael',                                          -- First Name
+--     'Johnson',                                          -- Last Name
+--     'michael.johnson@email.com',                        -- Email
+--     '555-0101',                                         -- Phone
+--     '1985-03-15',                                       -- Date of Birth
+--     '1234',                                             -- Last 4 digits of SSN
+--     'Sarah Johnson',                                    -- Emergency Contact Name
+--     '555-0102',                                         -- Emergency Contact Phone
+--     'Tech Corp',                                        -- Employer
+--     8000.00,                                            -- Monthly Income
+--     'active',                                           -- Status
+--     'Excellent tenant, always pays on time',            -- Notes
+--     '5a8c31e6-8758-411e-8b37-c9d47d6e5d23'             -- Created by (admin UUID)
+--  ); -- Valid user UUID
+
+-- ============================================
+-- LEASES
+-- ============================================
+
+--INSERT INTO leases (
+--    id, 
+--    property_id, 
+--    tenant_id, 
+--    lease_start_date, 
+--    lease_end_date, 
+--    monthly_rent, 
+--    security_deposit, 
+--    rent_due_day, 
+--    status, 
+--    lease_terms, 
+--    auto_renew, 
+--    late_fee_amount, 
+--    late_fee_grace_days, 
+--    created_by
+--) VALUES
+    -- Lease for Michael Johnson
+--    ('a3e61804-44ab-447d-bd95-70bb9211d0f5',               -- Lease ID
+--     'ca639909-6066-4e47-95dc-5c322ea2151e',               -- Property ID
+--     '09042d9f-e190-4f9e-ac76-def50d57484e',               -- Tenant ID
+--     '2024-01-01',                                          -- Lease start date
+--     '2025-12-31',                                          -- Lease end date
+--     2500.00,                                              -- Monthly rent
+--     2500.00,                                              -- Security deposit
+--     1,                                                    -- Rent due day
+--     'active',                                             -- Status
+--     'Standard 2-year lease agreement. Tenant responsible for utilities.', -- Lease terms
+--     true,                                                 -- Auto renew
+--     75.00,                                               -- Late fee amount
+--     5,                                                   -- Late fee grace days
+--     '5a8c31e6-8758-411e-8b37-c9d47d6e5d23'               -- Created by (admin UUID)
+--    ); -- Created by admin
+
+-- ============================================
+-- PAYMENTS
+-- ============================================
+
+--INSERT INTO payments (
+--    id,
+--    lease_id,
+--    tenant_id,
+--    property_id,
+--    payment_date,              -- Payment date (must not be null)
+--    due_date,
+--    amount_due,
+--    amount_paid,
+--    payment_method,
+--    status,
+--    transaction_id,
+--    recorded_by
+--) VALUES
+    -- Michael Johnson's payments (Sunset Apt 101)
+--    ('fe14af44-c30c-4dff-8636-c726617118a7',              -- Payment ID
+--     'a3e61804-44ab-447d-bd95-70bb9211d0f5',              -- Lease ID
+--     '09042d9f-e190-4f9e-ac76-def50d57484e',              -- Tenant ID
+--     'ca639909-6066-4e47-95dc-5c362ea2151e',              -- Property ID
+--     '2025-09-01',                                          -- Payment date
+--     '2025-09-01',                                          -- Due date
+--     2500.00,                                              -- Amount due
+--     2500.00,                                              -- Amount paid
+--     'bank_transfer',                                       -- Payment method
+--     'paid',                                               -- Status
+--     'TXN-2025-09-001',                                    -- Transaction ID
+--     '5a8c31e6-8758-411e-8b37-c9d47d6e5d23'               -- Recorded by (admin UUID)
+--    ),
+--    ('a9d9f99c-467b-41da-a95f-c6fc8bf91385',              -- Payment ID
+--     'a3e61804-44ab-447d-bd95-70bb9211d0f6',              -- Lease ID
+--     '09042d9f-e190-4f9e-ac76-def50d57484e',              -- Tenant ID
+--     'ca639909-6666-4e47-95dc-5c322ea2151e',              -- Property ID
+--     '2025-10-01',                                          -- Payment date
+--     '2025-10-01',                                          -- Due date
+--     2500.00,                                              -- Amount due
+--     2500.00,                                              -- Amount paid
+--     'bank_transfer',                                       -- Payment method
+--     'paid',                                               -- Status
+--     'TXN-2025-10-001',                                    -- Transaction ID
+--     '5a8c31e6-8758-411e-8b37-c9d47d6e5d23'               -- Recorded by (admin UUID)
+--    ),
+--    ('a9d9f99c-467b-41da-a95f-c6fc8bf91384',              -- Payment ID
+--     'a3e61804-44ab-447d-bd95-70bb9211d0f8',              -- Lease ID
+--     '09042d9f-e190-4f9e-ac76-def50d57484e',              -- Tenant ID
+--     'ca639909-6066-4447-95dc-5c322ea2151e',              -- Property ID
+--     '2025-11-01',                                          -- Payment date (must not be null)
+--     '2025-11-01',                                          -- Due date
+--     2500.00,                                              -- Amount due
+--     0.00,                                                 -- Amount paid
+--     NULL,                                                 -- Payment method (to be defined if applicable)
+--     'pending',                                            -- Status
+--     NULL,                                                 -- Transaction ID (to be defined if applicable)
+--     '5a8c31e6-8758-411e-8b37-c9d47d6e5d23'               -- Recorded by (admin UUID)
+--    );
+-- ============================================
+-- MAINTENANCE REQUESTS
+-- ============================================
+
+--INSERT INTO maintenance_requests (id, property_id, tenant_id, title, description, priority, status, reported_date, estimated_cost, assigned_to) VALUES
+--('1a5dbed2-0c07-46f3-b66c-7259f2a0a860', 'ca639909-6066-4e47-95dc-5c322ea2151e', '09042d9f-e190-4f9e-ac76-def50d57484e', 'Leaking Kitchen Faucet', 'The kitchen faucet has been dripping constantly for the past week. Water is wasting and making noise at night.', 'medium', 'open', '2025-10-15 10:30:00', 150.00, 'ABC Plumbing'),
+--('1a5dbed2-0c07-46f3-b66c-7263f2a0a860', 'e653e53e-2a9e-4aa0-aa73-4026ed62528d', '2a84b3ce-6e3d-43e4-abaa-43ad28008291', 'HVAC Not Heating', 'The heating system is not working properly. House is getting cold.', 'high', 'in_progress', '2025-10-12 14:20:00', 500.00, 'Climate Control Inc'),
+--('1a5dbed2-0c07-46f3-b66c-7269f2a0a660', '1a5dbed2-0c07-46f3-b66c-7269f2a0a860', '2a84b3ce-6e3d-43e4-abaa-43ad28008293', 'Garage Door Opener Broken', 'The automatic garage door opener stopped working. Need manual operation currently.', 'low', 'open', '2025-10-18 09:15:00', 200.00, 'Door Masters');
+
+-- ============================================
+-- AUDIT LOG SAMPLE
+-- ============================================
+
+--INSERT INTO audit_log (user_id, action, table_name, record_id, old_values, new_values, ip_address) VALUES
+--('5a8c31e6-8758-411e-8b37-c9d47d6e5d23', 'UPDATE', 'tenants', '09042d9f-e190-4f9e-ac76-def50d57484e',
+--'{"phone": "555-0100"}', '{"phone": "555-0101"}', '192.168.1.100'),
+--('5a8c31e6-8758-411e-8b37-c9d47d6e5d23', 'UPDATE', 'tenants', '2a84b3ce-6e3d-43e4-abaa-43ad28008291',
+--'{"email": "emily.d@email.com"}', '{"email": "emily.davis@email.com"}', '192.168.1.100');
